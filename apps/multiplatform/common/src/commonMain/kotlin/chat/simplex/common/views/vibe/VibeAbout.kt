@@ -344,68 +344,6 @@ fun VibeAboutView() {
   }
 }
 
-/* -------------------------------------------------------------- Credits --- */
-
-/** Credits: who made Vibe X and what it is built on. */
-object VibeCredits {
-  private class Card(val name: String, val what: String, val note: String?, val link: String?)
-
-  private val madeBy = listOf(
-    Card("blackshadowde", "Creator of Vibe, Vibgram and Vibe X", "Design, features and builds", GITHUB),
-  )
-  private val team = listOf(
-    Card("A.Gowthami", "Support team", null, null),
-  )
-  private val builtOn = listOf(
-    Card("SimpleX Chat", "The app and the network Vibe X is built on: messaging, encryption, calls", "GNU AGPL v3 · SimpleX Chat Ltd", "https://github.com/simplex-chat/simplex-chat"),
-    Card("Vibe", "Vibe X's look, motion and features", "GNU AGPL v3 · blackshadowde", "https://github.com/blackshadowde/Vibe-flutter"),
-    Card("WebRTC", "Audio and video calls", "BSD License · The WebRTC project authors", "https://webrtc.org"),
-    Card("Compose Multiplatform", "The UI toolkit", "Apache License 2.0 · JetBrains and Google", "https://www.jetbrains.com/compose-multiplatform/"),
-    Card("Noto Animated Emoji", "Big animated emoji and reactions", "CC BY 4.0 · Google", "https://googlefonts.github.io/noto-emoji-animation/"),
-  )
-
-  fun show() {
-    VibeSheets.show(maxHeight = 0.9f) { _ -> Content() }
-  }
-
-  @Composable
-  private fun Content() {
-    val muted = VibeColors.onVariant()
-    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 20.dp).navigationBarsPadding()) {
-      Text(vt("Credits"), Modifier.padding(horizontal = 4.dp), fontSize = 26.sp, fontWeight = FontWeight.Bold, color = VibeColors.onSurface())
-      Text("The people and projects behind Vibe X", Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp), fontSize = 15.sp, color = muted)
-      Section("MADE BY", madeBy)
-      Section("TEAM", team)
-      Section("BUILT ON", builtOn)
-      Text(
-        "Vibe X is free software under the GNU AGPL v3, like SimpleX Chat. It is not made by or affiliated with SimpleX Chat Ltd or Discord. Tap a card to open its page.",
-        Modifier.padding(start = 4.dp, end = 4.dp, top = 18.dp), fontSize = 12.sp, color = muted
-      )
-    }
-  }
-
-  @Composable
-  private fun Section(label: String, cards: List<Card>) {
-    val uri = LocalUriHandler.current
-    Text(label, Modifier.padding(start = 4.dp, end = 4.dp, top = 20.dp, bottom = 6.dp), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp, color = VibeColors.onVariant())
-    for (c in cards) {
-      Column(
-        Modifier.padding(bottom = 8.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).border(1.dp, VibeColors.divider(), RoundedCornerShape(20.dp))
-          .clickable(enabled = c.link != null) { c.link?.let { uri.openUriCatching(it) } }
-          .padding(horizontal = 16.dp, vertical = 12.dp)
-      ) {
-        Text(c.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = if (c.link != null) VibeColors.blurple else VibeColors.onSurface())
-        Spacer(Modifier.height(2.dp))
-        Text(c.what, fontSize = 14.sp, color = VibeColors.onSurface())
-        if (c.note != null) {
-          Spacer(Modifier.height(2.dp))
-          Text(c.note, fontSize = 13.sp, color = VibeColors.onVariant())
-        }
-      }
-    }
-  }
-}
-
 /** Shown once after an update. */
 @Composable
 fun VibeWhatsNewSheet(label: String, notes: List<String>, close: () -> Unit) {
