@@ -43,8 +43,8 @@ private const val MARK_MS = 3300
 private val Bubble = PathParser().parsePathString("M182 167H331A73 76.5 0 0 1 331 320H181L134 344L144 306A76 76 0 0 1 182 167Z").toPath()
 
 /** Light from the middle that fades out only at the edges, however wide the card is. */
-private class Glow(private vararg val colors: Color) : ShaderBrush() {
-  override fun createShader(size: Size) = RadialGradientShader(Offset(size.width / 2, size.height * 0.42f), size.maxDimension * 0.7f, colors.toList())
+private class Glow(private val middle: Color, private val edge: Color) : ShaderBrush() {
+  override fun createShader(size: Size) = RadialGradientShader(Offset(size.width / 2, size.height * 0.42f), size.maxDimension * 0.7f, listOf(middle, edge))
 }
 
 private fun part(ms: Float, from: Int, long: Int) = ((ms - from) / long).coerceIn(0f, 1f)
